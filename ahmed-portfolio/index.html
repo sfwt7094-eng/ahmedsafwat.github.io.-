@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>أحمد محمد صفوت | مطوّر ويب</title>
+  <meta name="description" content="بورتفوليو أحمد محمد صفوت، مطوّر ويب بخبرة 3 سنين في HTML و CSS و JavaScript.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="loader"><b data-t="أحمد صفوت">أحمد صفوت</b></div>
+  <div id="glow"></div><canvas id="embers"></canvas>
+  <div id="cursor"></div>
+  <div id="progress"></div>
+  <aside id="rail" aria-label="مسار الصفحة">
+    <svg viewBox="0 0 40 1000" preserveAspectRatio="none">
+      <path id="railBg" d="M20 0 C35 125,5 250,20 375 S35 625,20 750 S5 900,20 1000" />
+      <path id="railFg" d="M20 0 C35 125,5 250,20 375 S35 625,20 750 S5 900,20 1000" />
+    </svg>
+    <div id="spark"></div>
+    <ul id="dots"></ul>
+  </aside>
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="g">
+        <stop offset="0" stop-color="#f5d77a" />
+        <stop offset="1" stop-color="#c1121f" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <header>
+    <a href="#home" class="logo">أحمد صفوت</a>
+    <button id="menu" aria-label="القائمة">☰</button>
+    <nav id="nav"><a href="#about">عنّي</a><a href="#skills">المهارات</a><a href="#services">الخدمات</a><a
+        href="#why">ليه أنا</a><a href="#projects">المشاريع</a><a href="#process">طريقة الشغل</a><a
+        href="#faq">أسئلة</a><a href="#contact">تواصل</a></nav>
+  </header>
+
+  <main>
+    <section id="home" data-glow="193,18,31" data-bg="10,0,0">
+      <div class="hero">
+        <div class="reveal">
+          <p class="hello">أهلاً، أنا</p>
+          <h1 class="name">أحمد محمد صفوت</h1>
+          <p class="role"><span id="typed"></span><span class="caret">|</span></p>
+          <div class="cta"><a href="#projects" class="btn gold">شوف المشاريع</a><a href="#contact"
+              class="btn line">كلّمني</a></div>
+        </div>
+        <div class="photo reveal"><img src="images/ahmed.jpg" alt="صورة أحمد محمد صفوت"><span class="badge b1">3 سنين
+            خبرة</span><span class="badge b2">HTML · CSS · JS</span></div>
+      </div>
+      <p class="scroll">انزل لتحت ↓</p>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div><span>HTML</span><span>CSS</span><span>JavaScript</span><span>تصميم
+          متجاوب</span><span>أنيميشن</span><span>مواقع
+          محلات</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>تصميم
+          متجاوب</span><span>أنيميشن</span><span>مواقع
+          محلات</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>تصميم
+          متجاوب</span><span>أنيميشن</span><span>مواقع
+          محلات</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>تصميم
+          متجاوب</span><span>أنيميشن</span><span>مواقع محلات</span></div>
+    </div>
+
+    <section id="about" data-glow="212,175,55" data-bg="12,9,0">
+      <h2 class="reveal">عنّي</h2>
+      <p class="lead reveal">أنا أحمد محمد صفوت، مطوّر ويب بقالي 3 سنين بكتب كود بـ HTML و CSS و JavaScript. بدأت بفضول
+        إني أعرف المواقع بتتعمل إزاي، والفضول ده بقى شغف، والشغف بقى شغل حقيقي لمحلات وأصحاب مشاريع.</p>
+      <p class="lead reveal">بالنسبة لي الموقع مش مجرد صفحة حلوة، ده أول حاجة الزبون بيشوفها من مشروعك. عشان كده بهتم إن
+        الموقع يكون سريع، وواضح، وشغّال على كل الشاشات، وفيه لمسة تخلّي الزائر يفتكره. اشتغلت على موقع لمطعم ومحل ألعاب
+        ومتجر ملابس، وكل مشروع علّمني حاجة جديدة.</p>
+      <div class="stats reveal">
+        <div><b data-count="3">0</b><span>سنين خبرة</span></div>
+        <div><b data-count="27">0</b><span>مشروع</span></div>
+        <div><b data-count="100">0</b><span>٪ شغف</span></div>
+      </div>
+      <div class="timeline reveal">
+        <div><b>الدراسة</b><br>طالب في أولى ثانوي.</div>
+        <div><b>البداية</b><br>بدأت أتعلم HTML و CSS وبنيت أول صفحاتي.</div>
+        <div><b>دلوقتي</b><br>ببني مواقع كاملة لمحلات ومشاريع حقيقية بـ JavaScript.</div>
+      </div>
+    </section>
+
+    <section id="skills" data-glow="230,57,70" data-bg="8,0,4">
+      <h2 class="reveal">المهارات</h2>
+      <div class="skills reveal">
+        <div class="rings">
+          <div class="ring" data-v="95"><svg viewBox="0 0 130 130">
+              <circle class="bgc" cx="65" cy="65" r="52" />
+              <circle class="fg" cx="65" cy="65" r="52" />
+            </svg><b>95٪</b>HTML</div>
+          <div class="ring" data-v="90"><svg viewBox="0 0 130 130">
+              <circle class="bgc" cx="65" cy="65" r="52" />
+              <circle class="fg" cx="65" cy="65" r="52" />
+            </svg><b>90٪</b>CSS</div>
+          <div class="ring" data-v="80"><svg viewBox="0 0 130 130">
+              <circle class="bgc" cx="65" cy="65" r="52" />
+              <circle class="fg" cx="65" cy="65" r="52" />
+            </svg><b>80٪</b>JavaScript</div>
+        </div>
+        <ul class="bars">
+          <li><span>تصميم متجاوب لكل الشاشات</span><i style="--v:92%"></i></li>
+          <li><span>أنيميشن و CSS متقدّم</span><i style="--v:88%"></i></li>
+          <li><span>تفاعل و DOM بـ JavaScript</span><i style="--v:80%"></i></li>
+          <li><span>تحويل التصميم لكود</span><i style="--v:90%"></i></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="services" data-glow="255,200,80" data-bg="10,6,0">
+      <h2 class="reveal">بعمل إيه؟</h2>
+      <div class="services">
+        <div class="svc reveal"><i>🖥️</i>
+          <h3>مواقع للمحلات</h3>
+          <p>موقع يعرض منتجاتك ويجيبلك زباين.</p>
+        </div>
+        <div class="svc reveal"><i>📱</i>
+          <h3>تصميم متجاوب</h3>
+          <p>الموقع شكله مظبوط على الموبايل والكمبيوتر.</p>
+        </div>
+        <div class="svc reveal"><i>⚡</i>
+          <h3>مواقع تفاعلية</h3>
+          <p>أنيميشن وحركة تخلّي الزائر يكمّل للآخر.</p>
+        </div>
+        <div class="svc reveal"><i>🎨</i>
+          <h3>تحويل التصميم لكود</h3>
+          <p>تبعتلي التصميم وأنا أحوّله لموقع شغّال بنفس التفاصيل.</p>
+        </div>
+        <div class="svc reveal"><i>🚀</i>
+          <h3>سرعة وأداء</h3>
+          <p>كود نضيف وخفيف عشان الموقع يفتح بسرعة.</p>
+        </div>
+        <div class="svc reveal"><i>🛠️</i>
+          <h3>تعديل وتطوير</h3>
+          <p>أحسّن موقعك الحالي وأخليه أسرع وأحلى.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" data-glow="193,18,31" data-bg="12,0,3">
+      <h2 class="reveal">المشاريع</h2>
+      <p class="lead reveal">عملت 27 مشروع لحد دلوقتي، ودي 3 منهم.</p>
+      <div class="filters reveal"><button class="on" data-f="all">الكل</button><button
+          data-f="food">مطاعم</button><button data-f="shop">متاجر</button></div>
+      <div class="grid">
+        <article class="proj reveal" data-cat="food">
+          <div class="thumb t1"><svg viewBox="0 0 300 170" width="100%" height="100%"
+              preserveAspectRatio="xMidYMid slice">
+              <circle cx="150" cy="95" r="62" fill="#1a0003" stroke="#d4af37" stroke-width="4" />
+              <circle cx="150" cy="95" r="46" fill="#2a0508" />
+              <path d="M112 92 q38-42 76 0z" fill="#e8a83e" />
+              <rect x="110" y="92" width="80" height="8" rx="4" fill="#4caf50" />
+              <rect x="108" y="100" width="84" height="12" rx="5" fill="#6b2b12" />
+              <path d="M110 112 h80 q-4 14-40 14 t-40-14z" fill="#e8a83e" />
+              <circle cx="130" cy="80" r="2" fill="#fff8" />
+              <circle cx="150" cy="74" r="2" fill="#fff8" />
+              <circle cx="168" cy="82" r="2" fill="#fff8" />
+              <path d="M60 40 v70 M52 40 v22 q8 8 16 0 v-22" stroke="#d4af37" stroke-width="4" fill="none" />
+              <path d="M240 40 q14 20 0 40 v30" stroke="#d4af37" stroke-width="4" fill="none" />
+            </svg></div>
+          <div class="body">
+            <h3>موقع مطعم</h3>
+            <p>موقع لمطعم بيعرض الأكل بشكل يفتح النفس، والزبون يقدر يوصل للي عايزه في ثواني.</p>
+            <ul class="feat">
+              <li>منيو مقسّم بالأقسام والأسعار</li>
+              <li>صفحة حجز وتواصل مباشر</li>
+              <li>صور وأنيميشن للأطباق</li>
+              <li>تصميم مظبوط على الموبايل</li>
+            </ul>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+          </div>
+        </article>
+        <article class="proj reveal" data-cat="shop">
+          <div class="thumb t2"><svg viewBox="0 0 300 170" width="100%" height="100%"
+              preserveAspectRatio="xMidYMid slice">
+              <rect x="40" y="110" width="40" height="40" fill="#c1121f" stroke="#000" stroke-width="3" />
+              <rect x="80" y="110" width="40" height="40" fill="#d4af37" stroke="#000" stroke-width="3" />
+              <rect x="60" y="70" width="40" height="40" fill="#e63946" stroke="#000" stroke-width="3" />
+              <text x="52" y="140" font-size="22" font-weight="900" fill="#000">A</text><text x="93" y="140"
+                font-size="22" font-weight="900" fill="#000">B</text>
+              <circle cx="200" cy="105" r="38" fill="#8a5a32" />
+              <circle cx="200" cy="58" r="28" fill="#8a5a32" />
+              <circle cx="178" cy="36" r="11" fill="#8a5a32" />
+              <circle cx="222" cy="36" r="11" fill="#8a5a32" />
+              <circle cx="200" cy="105" r="22" fill="#c08a5a" />
+              <circle cx="191" cy="54" r="3" fill="#000" />
+              <circle cx="209" cy="54" r="3" fill="#000" />
+              <circle cx="200" cy="64" r="4" fill="#000" />
+              <path d="M186 80 l14 8 14-8 -14-8z" fill="#c1121f" />
+              <circle cx="265" cy="140" r="16" fill="#d4af37" stroke="#000" stroke-width="3" />
+            </svg></div>
+          <div class="body">
+            <h3>محل ألعاب</h3>
+            <p>متجر ألوانه مبهجة يناسب الأطفال والأهالي، وبيسهّل اختيار اللعبة المناسبة.</p>
+            <ul class="feat">
+              <li>عرض الألعاب حسب السن والنوع</li>
+              <li>فلترة وبحث سريع</li>
+              <li>سلة مشتريات بالجافاسكريبت</li>
+              <li>صفحة لكل لعبة بتفاصيلها</li>
+            </ul>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+          </div>
+        </article>
+        <article class="proj reveal" data-cat="shop">
+          <div class="thumb t3"><svg viewBox="0 0 300 170" width="100%" height="100%"
+              preserveAspectRatio="xMidYMid slice">
+              <path d="M150 18 q0-10 10-10 t8 12 l-18 14" stroke="#d4af37" stroke-width="4" fill="none" />
+              <path d="M150 34 l-70 30 h140z" stroke="#d4af37" stroke-width="4" fill="none" />
+              <path d="M105 62 l-35 20 12 26 18-8 v62 h100 v-62 l18 8 12-26 -35-20 q-25 22-45 0z" fill="#c1121f"
+                stroke="#000" stroke-width="3" />
+              <path d="M135 62 q15 18 30 0" fill="none" stroke="#d4af37" stroke-width="3" />
+              <circle cx="150" cy="110" r="14" fill="none" stroke="#d4af37" stroke-width="3" />
+              <rect x="30" y="120" width="34" height="44" rx="3" fill="#d4af37" />
+              <path d="M38 120 q9-16 18 0" stroke="#d4af37" stroke-width="3" fill="none" />
+              <rect x="236" y="126" width="34" height="38" rx="3" fill="#e63946" />
+              <path d="M244 126 q9-16 18 0" stroke="#e63946" stroke-width="3" fill="none" />
+            </svg></div>
+          <div class="body">
+            <h3>متجر ملابس</h3>
+            <p>متجر ملابس بستايل عصري بيركّز على الصور والتفاصيل عشان الزبون يشتري وهو مطمّن.</p>
+            <ul class="feat">
+              <li>اختيار المقاس واللون</li>
+              <li>معرض صور لكل قطعة</li>
+              <li>أقسام رجالي وحريمي وأطفال</li>
+              <li>تجربة شراء بسيطة وسريعة</li>
+            </ul>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="why" data-glow="212,175,55" data-bg="12,8,0">
+      <h2 class="reveal">ليه تشتغل معايا؟</h2>
+      <div class="why">
+        <div class="reveal"><b>⚡ التزام بالمواعيد</b>
+          <p>بقولّك هخلص إمتى وبسلّم في الميعاد.</p>
+        </div>
+        <div class="reveal"><b>💬 تواصل سهل</b>
+          <p>بتابع معاك خطوة بخطوة وبرد بسرعة على واتساب.</p>
+        </div>
+        <div class="reveal"><b>🎯 اهتمام بالتفاصيل</b>
+          <p>كل زرار وكل حركة بتتعمل بحساب.</p>
+        </div>
+        <div class="reveal"><b>🔁 تعديلات بعد التسليم</b>
+          <p>لو عايز تغيّر حاجة، أنا معاك.</p>
+        </div>
+      </div>
+      <blockquote class="reveal">«كل موقع بعمله لازم يكون أحسن من اللي قبله.»</blockquote>
+    </section>
+
+    <section id="process" data-glow="230,57,70" data-bg="9,0,2">
+      <h2 class="reveal">طريقة شغلي</h2>
+      <div class="steps">
+        <div class="step reveal">
+          <h3>نتكلم</h3>
+          <p>تقولّي فكرتك وعايز الموقع يعمل إيه.</p>
+        </div>
+        <div class="step reveal">
+          <h3>التصميم</h3>
+          <p>أعملك شكل مبدئي وتوافق عليه.</p>
+        </div>
+        <div class="step reveal">
+          <h3>البرمجة</h3>
+          <p>أبني الموقع وأظبطه على كل الشاشات.</p>
+        </div>
+        <div class="step reveal">
+          <h3>التسليم</h3>
+          <p>أسلّمك الموقع شغّال وأعدّل اللي تحتاجه.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq" data-glow="255,200,80" data-bg="11,7,0">
+      <h2 class="reveal">أسئلة بتتسأل كتير</h2>
+      <details class="reveal">
+        <summary>الموقع بياخد وقت قد إيه؟</summary>
+        <p>على حسب حجمه، والموقع البسيط بيخلص في أيام قليلة.</p>
+      </details>
+      <details class="reveal">
+        <summary>الموقع هيشتغل على الموبايل؟</summary>
+        <p>أكيد، كل المواقع بتتعمل متجاوبة مع الموبايل والتابلت والكمبيوتر.</p>
+      </details>
+      <details class="reveal">
+        <summary>ينفع أعدّل حاجة بعد التسليم؟</summary>
+        <p>أيوه، ابعتلي التعديل وأنا أظبطه.</p>
+      </details>
+      <details class="reveal">
+        <summary>بتشتغل بإيه؟</summary>
+        <p>HTML و CSS و JavaScript، ودي أساس أي موقع على الإنترنت، وبتخلّي الموقع خفيف وسريع.</p>
+      </details>
+      <details class="reveal">
+        <summary>محتاج أجهّز إيه قبل ما نبدأ؟</summary>
+        <p>فكرة عن مشروعك، والصور واللوجو لو موجودين، وأمثلة لمواقع عاجباك لو حابب.</p>
+      </details>
+      <details class="reveal">
+        <summary>أتواصل معاك إزاي؟</summary>
+        <p>ابعتلي على الواتساب أو الإيميل من قسم التواصل تحت.</p>
+      </details>
+    </section>
+
+    <section id="contact" data-glow="212,175,55" data-bg="14,8,0">
+      <h2 class="reveal">يلا نشتغل سوا</h2>
+      <div class="contact-grid">
+        <div class="cards reveal">
+          <a href="mailto:sfwt7094@gmail.com"><i>📧</i>sfwt7094@gmail.com</a>
+          <a href="tel:+201093400570"><i>📞</i><span dir="ltr">01093400570</span></a>
+          <a href="https://wa.me/201093400570" target="_blank" rel="noopener"><i>💬</i>كلّمني واتساب</a>
+        </div>
+        <form id="form" class="reveal">
+          <input id="fn" placeholder="اسمك" required>
+          <textarea id="fm" rows="5" placeholder="عايز تعمل موقع لإيه؟" required></textarea>
+          <button class="btn gold">ابعت على واتساب</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <button id="toTop" aria-label="للأعلى">↑</button>
+  <footer>© <span id="year"></span> أحمد محمد صفوت. كل الحقوق محفوظة.</footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

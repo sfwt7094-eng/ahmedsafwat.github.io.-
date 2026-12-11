@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="no-js">
+<script>document.documentElement.className="js"</script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="ufBi7VEYJFsBP1nxD-Bi0P9F0h5T2OCkbobr6ZzRZ_M">
+<title>أحمد محمد صفوت | مطوّر ويب</title>
+<meta name="description" content="بورتفوليو أحمد محمد صفوت، مطوّر ويب بخبرة 3 سنين في HTML و CSS و JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c1121f;--red2:#e63946;--gold:#d4af37;--gold2:#f5d77a;--text:#f3ede0;--muted:#b9ad94;--glow:193,18,31;--bg:10,0,0;--x:50vw;--y:50vh}
+*{box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:rgb(var(--bg));color:var(--text);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.8;transition:background-color 1s;overflow-x:hidden}
+::selection{background:var(--red);color:#fff}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#000}::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),var(--red));border-radius:5px}
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:opacity .8s,visibility .8s}
+#loader{animation:hideL .8s 3s forwards}@keyframes hideL{to{opacity:0;visibility:hidden}}
+#loader.done{opacity:0;visibility:hidden}
+#loader b{font-family:"Reem Kufi";font-size:clamp(40px,10vw,90px);color:transparent;-webkit-text-stroke:1px var(--gold);position:relative}
+#loader b::after{content:attr(data-t);position:absolute;inset:0;color:var(--gold);width:0;overflow:hidden;white-space:nowrap;animation:fill 1.4s ease forwards;border-left:3px solid var(--red)}
+@keyframes fill{to{width:100%}}
+/* background */
+#glow{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(520px circle at var(--x) var(--y),rgba(var(--glow),.38),transparent 60%),linear-gradient(rgba(var(--glow),.06) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(var(--glow),.06) 1px,transparent 1px) 0 0/48px 48px}
+#embers{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#cursor{position:fixed;width:34px;height:34px;border:2px solid var(--gold);border-radius:50%;pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode:difference}
+#cursor.big{width:64px;height:64px;background:rgba(212,175,55,.2)}
+#progress{position:fixed;top:0;right:0;height:3px;width:0;z-index:30;background:linear-gradient(90deg,var(--gold),var(--red));box-shadow:0 0 10px var(--red)}
+/* header */
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:rgba(0,0,0,.72);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,175,55,.25)}
+.logo{font-family:"Reem Kufi";font-size:24px;color:var(--gold);text-decoration:none}
+nav a{color:var(--text);text-decoration:none;margin-inline-start:22px;position:relative}
+nav a::after{content:"";position:absolute;right:0;bottom:-4px;height:2px;width:0;background:var(--red);transition:width .3s}
+nav a:hover::after,nav a.active::after{width:100%}
+nav a.active{color:var(--gold)}
+#menu{display:none;background:none;border:1px solid var(--gold);color:var(--gold);font-size:22px;border-radius:4px;padding:2px 10px}
+/* sections */
+section{min-height:100vh;padding:110px 6% 80px;max-width:1150px;margin:auto;display:flex;flex-direction:column;justify-content:center}
+h1,h2,h3{font-family:"Reem Kufi",sans-serif;margin:0}
+h2{font-size:clamp(34px,5vw,56px);color:rgb(var(--glow));margin-bottom:30px;transition:color 1s}
+.js .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.hello{color:var(--muted);font-size:20px;margin:0}
+.name{font-size:clamp(48px,8vw,104px);line-height:1.15;background:linear-gradient(120deg,var(--gold2),var(--gold) 40%,var(--red) 75%,var(--gold));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.role{font-size:clamp(20px,3vw,30px);margin:8px 0 34px;min-height:1.8em}
+.caret{color:var(--red2);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.photo{position:relative;width:min(380px,80vw);aspect-ratio:1;margin:auto}
+.photo::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(var(--gold),var(--red),#000,var(--gold2),var(--red),var(--gold));animation:spin 6s linear infinite;filter:blur(2px)}
+.photo::after{content:"";position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(rgba(var(--glow),.45),transparent 65%);z-index:-1}
+.photo img{position:relative;width:100%;height:100%;object-fit:cover;object-position:60% 40%;border-radius:50%;border:6px solid #000}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{position:absolute;background:#000;border:1px solid var(--gold);color:var(--gold);padding:6px 14px;border-radius:30px;font-size:14px;animation:float 3s ease-in-out infinite alternate}
+.b1{top:6%;left:-6%}.b2{bottom:8%;right:-8%;animation-delay:-1.5s;color:var(--red2);border-color:var(--red)}
+@keyframes float{to{transform:translateY(-14px)}}
+.cta{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 30px;border-radius:4px;text-decoration:none;font-weight:600;transition:box-shadow .3s,transform .3s;border:0;font:inherit;cursor:pointer}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000}
+.btn.line{border:2px solid var(--red);color:var(--text);background:transparent}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 30px rgba(var(--glow),.7)}
+.scroll{margin-top:50px;color:var(--muted);font-size:14px;animation:float 1.2s ease-in-out infinite alternate}
+/* about */
+.lead{font-size:20px;max-width:62ch;color:var(--muted)}
+.stats{display:flex;gap:48px;margin:40px 0;flex-wrap:wrap}
+.stats b{display:block;font-family:"Reem Kufi";font-size:56px;color:var(--gold);text-shadow:0 0 20px rgba(212,175,55,.5)}
+.stats span{color:var(--muted)}
+.timeline{border-right:2px solid var(--red);padding-right:24px;max-width:640px}
+.timeline div{position:relative;margin-bottom:22px}
+.timeline div::before{content:"";position:absolute;right:-32px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.timeline b{color:var(--gold)}
+/* skills */
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.rings{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+.ring{width:130px;text-align:center}
+.ring svg{width:130px;height:130px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .bgc{stroke:#1a1a1a}
+.ring .fg{stroke:url(#g);stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.ring b{display:block;margin-top:-82px;margin-bottom:52px;font-size:24px;color:var(--gold)}
+.bars{list-style:none;padding:0;margin:0}
+.bars li{margin-bottom:22px}
+.bars i{display:block;height:8px;margin-top:6px;background:#1a1a1a;border-radius:4px;overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;width:0;margin-right:0;background:linear-gradient(270deg,var(--red),var(--gold));transition:width 1.4s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px var(--red)}
+.on .bars i::after{width:var(--v)}
+/* services */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.svc{padding:26px;border-top:3px solid var(--red);background:rgba(0,0,0,.55)}
+.svc i{font-style:normal;font-size:36px}
+.svc h3{color:var(--gold);font-size:22px;margin:8px 0}
+.svc p{color:var(--muted);margin:0}
+/* projects */
+.filters{display:flex;gap:10px;margin-bottom:26px;flex-wrap:wrap}
+.filters button{background:transparent;border:1px solid var(--gold);color:var(--text);padding:6px 18px;border-radius:30px;font:inherit;cursor:pointer}
+.filters button.on{background:var(--gold);color:#000}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}
+.proj{position:relative;border:1px solid rgba(212,175,55,.3);border-radius:6px;background:rgba(0,0,0,.65);overflow:hidden;transition:border-color .3s,transform .2s,opacity .4s}
+.proj.hide{display:none}
+.proj::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(300px circle at var(--px,50%) var(--py,50%),rgba(var(--glow),.3),transparent 60%);opacity:0;transition:opacity .3s}
+.proj:hover{border-color:var(--gold)}
+.proj:hover::before{opacity:1}
+.thumb{height:170px;display:grid;place-items:center;overflow:hidden}.thumb svg{transition:transform .5s}.proj:hover .thumb svg{transform:scale(1.08)}
+.t1{background:radial-gradient(circle at 30% 30%,#7a0a12,#000)}
+.t2{background:radial-gradient(circle at 70% 30%,#6b5410,#000)}
+.t3{background:radial-gradient(circle at 50% 80%,#5a0f2a,#000)}
+.proj .body{padding:22px}
+.proj h3{font-size:24px;color:var(--gold)}
+.proj p{color:var(--muted);margin:6px 0}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags span{font-size:13px;color:var(--red2);border:1px solid var(--red);padding:0 10px;border-radius:20px}
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cards a{display:flex;align-items:center;gap:14px;padding:16px 20px;margin-bottom:14px;border:1px solid rgba(212,175,55,.3);border-radius:6px;color:var(--text);text-decoration:none;transition:border-color .3s,box-shadow .3s}
+.cards a:hover{border-color:var(--gold);box-shadow:0 0 24px rgba(var(--glow),.5)}
+.cards i{font-style:normal;font-size:26px}
+form{display:grid;gap:14px}
+input,textarea{background:rgba(0,0,0,.6);border:1px solid rgba(212,175,55,.35);border-radius:4px;padding:12px 14px;color:var(--text);font:inherit;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 16px rgba(212,175,55,.35)}
+
+.marquee{overflow:hidden;border-block:1px solid rgba(212,175,55,.3);background:#000;padding:14px 0;direction:ltr}
+.marquee div{display:flex;gap:60px;width:max-content;animation:mq 22s linear infinite;font-family:"Reem Kufi";font-size:28px;color:var(--gold)}
+.marquee span:nth-child(even){color:var(--red2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;counter-reset:s}
+.step{position:relative;padding:28px 24px;border:1px solid rgba(193,18,31,.4);background:rgba(0,0,0,.55);counter-increment:s}
+.step::before{content:counter(s);position:absolute;top:-22px;right:20px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;font-weight:700;box-shadow:0 0 18px rgba(212,175,55,.6)}
+.step h3{color:var(--gold);margin:10px 0 6px}.step p{margin:0;color:var(--muted)}
+.faq details{border-bottom:1px solid rgba(212,175,55,.25);padding:18px 0;max-width:760px}
+.faq summary{cursor:pointer;font-size:20px;list-style:none;display:flex;justify-content:space-between}
+.faq summary::after{content:"+";color:var(--gold);font-size:26px;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg);color:var(--red2)}
+.faq details p{color:var(--muted);margin:10px 0 0}
+.feat{margin:10px 0 14px;padding-right:18px;color:var(--text)}.feat li{margin:4px 0}.feat li::marker{color:var(--gold)}
+.lead+.lead{margin-top:0}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.why div{padding:24px;background:rgba(0,0,0,.55);border-right:3px solid var(--gold)}
+.why b{font-size:20px;color:var(--gold)}.why p{margin:6px 0 0;color:var(--muted)}
+blockquote{margin:50px 0 0;font-family:"Reem Kufi";font-size:clamp(26px,4vw,42px);text-align:center;background:linear-gradient(90deg,var(--gold),var(--red2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+#rail{position:fixed;left:22px;top:90px;bottom:40px;width:40px;z-index:15}
+#rail svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#rail path{fill:none;stroke-width:3;vector-effect:non-scaling-stroke}
+#railBg{stroke:rgba(212,175,55,.15)}
+#railFg{stroke:rgb(var(--glow));filter:drop-shadow(0 0 6px rgb(var(--glow)));transition:stroke 1s}
+#spark{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--gold2);box-shadow:0 0 16px var(--gold),0 0 30px rgb(var(--glow))}
+#dots{list-style:none;margin:0;padding:0;position:absolute;inset:0}
+#dots li{position:absolute;left:50%;transform:translate(-50%,-50%)}
+#dots a{display:block;width:12px;height:12px;border-radius:50%;border:2px solid var(--gold);background:#000;transition:background .3s,transform .3s}
+#dots li.on a{background:rgb(var(--glow));transform:scale(1.4);box-shadow:0 0 12px rgb(var(--glow))}
+#dots span{position:absolute;left:24px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:13px;color:var(--muted);opacity:0;transition:opacity .3s,color .3s;pointer-events:none}
+#dots li.on span,#dots li:hover span{opacity:1;color:var(--gold)}
+@media (max-width:820px){#rail{display:none}}
+#toTop{position:fixed;left:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:#000;color:var(--gold);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}
+#toTop.show{opacity:1;pointer-events:auto}
+footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid rgba(193,18,31,.3)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media (max-width:820px){
+ .hero,.skills,.contact-grid{grid-template-columns:1fr}.hero{text-align:center}.cta{justify-content:center}
+ #menu{display:block}nav{position:absolute;top:100%;right:0;left:0;background:#000;display:none;flex-direction:column;padding:10px 6%}
+ nav.open{display:flex}nav a{margin:10px 0}#cursor{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+@media (max-width:820px){
+ body{overflow-x:clip}
+ section{min-height:auto;padding:90px 6% 60px}
+ #home{min-height:100svh}
+ .photo{width:min(300px,75vw);margin-top:20px}
+ .photo::after{inset:-20px}
+ .b1{left:0}.b2{right:0}
+ .stats{justify-content:center}
+ .stats b{font-size:44px}
+ .ring{width:110px}.ring svg{width:110px;height:110px}.ring b{margin-top:-72px;margin-bottom:44px}
+ .btn.big{align-self:stretch;text-align:center;font-size:18px}
+ .cards a{font-size:15px;word-break:break-all}
+ header{padding:12px 5%}
+ #glow{background:radial-gradient(400px circle at 50% 30%,rgba(var(--glow),.3),transparent 60%)}
+}
+
+</style>
+</head>
+<body>
+<div id="loader"><b data-t="أحمد صفوت">أحمد صفوت</b></div>
+<div id="glow"></div><canvas id="embers"></canvas><div id="cursor"></div><div id="progress"></div>
+<aside id="rail" aria-label="مسار الصفحة">
+  <svg viewBox="0 0 40 1000" preserveAspectRatio="none"><path id="railBg" d="M20 0 C35 125,5 250,20 375 S35 625,20 750 S5 900,20 1000"/><path id="railFg" d="M20 0 C35 125,5 250,20 375 S35 625,20 750 S5 900,20 1000"/></svg>
+  <div id="spark"></div>
+  <ul id="dots"></ul>
+</aside>
+
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g"><stop offset="0" stop-color="#f5d77a"/><stop offset="1" stop-color="#c1121f"/></linearGradient></defs></svg>
+
+<header>
+  <a href="#home" class="logo">أحمد صفوت</a>
+  <button id="menu" aria-label="القائمة">☰</button>
+  <nav id="nav"><a href="#about">عنّي</a><a href="#skills">المهارات</a><a href="#services">الخدمات</a><a href="#why">ليه أنا</a><a href="#projects">المشاريع</a><a href="#process">طريقة الشغل</a><a href="#faq">أسئلة</a><a href="#contact">تواصل</a></nav>
+</header>
+
+<main>
+<section id="home" data-glow="193,18,31" data-bg="10,0,0">
+  <div class="hero">
+    <div class="reveal">
+      <p class="hello">أهلاً، أنا</p>
+      <h1 class="name">أحمد محمد صفوت</h1>
+      <p class="role"><span id="typed"></span><span class="caret">|</span></p>
+      <div class="cta"><a href="#projects" class="btn gold">شوف المشاريع</a><a href="#contact" class="btn line">كلّمني</a></div>
+    </div>
+    <div class="photo reveal"><img src="images/ahmed.jpg" alt="صورة أحمد محمد صفوت"><span class="badge b1">3 سنين خبرة</span><span class="badge b2">HTML · CSS · JS</span></div>
+  </div>
+  <p class="scroll">انزل لتحت ↓</p>
+</section>
+
+<div class="marquee" aria-hidden="true"><div><span>HTML</span><span>CSS</span><span>JavaScript</span><span>تصميم متجاوب</span><span>أنيميشن</span><span>مواقع محلات</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>تصميم متجاوب</span><span>أنيميشن</span><span>مواقع محلات</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>تصميم متجاوب</span><span>أنيميشن</span><span>مواقع محلات</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>تصميم متجاوب</span><span>أنيميشن</span><span>مواقع محلات</span></div></div>
+
+<section id="about" data-glow="212,175,55" data-bg="12,9,0">
+  <h2 class="reveal">عنّي</h2>
+  <p class="lead reveal">أنا أحمد محمد صفوت، مطوّر ويب بقالي 3 سنين بكتب كود بـ HTML و CSS و JavaScript. بدأت بفضول إني أعرف المواقع بتتعمل إزاي، والفضول ده بقى شغف، والشغف بقى شغل حقيقي لمحلات وأصحاب مشاريع.</p>
+  <p class="lead reveal">بالنسبة لي الموقع مش مجرد صفحة حلوة، ده أول حاجة الزبون بيشوفها من مشروعك. عشان كده بهتم إن الموقع يكون سريع، وواضح، وشغّال على كل الشاشات، وفيه لمسة تخلّي الزائر يفتكره. اشتغلت على موقع لمطعم ومحل ألعاب ومتجر ملابس، وكل مشروع علّمني حاجة جديدة.</p>
+  <div class="stats reveal">
+    <div><b data-count="3">0</b><span>سنين خبرة</span></div>
+    <div><b data-count="27">0</b><span>مشروع</span></div>
+    <div><b data-count="100">0</b><span>٪ شغف</span></div>
+  </div>
+  <div class="timeline reveal">
+    <div><b>الدراسة</b><br>طالب في أولى ثانوي.</div>
+    <div><b>البداية</b><br>بدأت أتعلم HTML و CSS وبنيت أول صفحاتي.</div>
+    <div><b>دلوقتي</b><br>ببني مواقع كاملة لمحلات ومشاريع حقيقية بـ JavaScript.</div>
+  </div>
+</section>
+
+<section id="skills" data-glow="230,57,70" data-bg="8,0,4">
+  <h2 class="reveal">المهارات</h2>
+  <div class="skills reveal">
+    <div class="rings">
+      <div class="ring" data-v="95"><svg viewBox="0 0 130 130"><circle class="bgc" cx="65" cy="65" r="52"/><circle class="fg" cx="65" cy="65" r="52"/></svg><b>95٪</b>HTML</div>
+      <div class="ring" data-v="90"><svg viewBox="0 0 130 130"><circle class="bgc" cx="65" cy="65" r="52"/><circle class="fg" cx="65" cy="65" r="52"/></svg><b>90٪</b>CSS</div>
+      <div class="ring" data-v="80"><svg viewBox="0 0 130 130"><circle class="bgc" cx="65" cy="65" r="52"/><circle class="fg" cx="65" cy="65" r="52"/></svg><b>80٪</b>JavaScript</div>
+    </div>
+    <ul class="bars">
+      <li><span>تصميم متجاوب لكل الشاشات</span><i style="--v:92%"></i></li>
+      <li><span>أنيميشن و CSS متقدّم</span><i style="--v:88%"></i></li>
+      <li><span>تفاعل و DOM بـ JavaScript</span><i style="--v:80%"></i></li>
+      <li><span>تحويل التصميم لكود</span><i style="--v:90%"></i></li>
+    </ul>
+  </div>
+</section>
+
+<section id="services" data-glow="255,200,80" data-bg="10,6,0">
+  <h2 class="reveal">بعمل إيه؟</h2>
+  <div class="services">
+    <div class="svc reveal"><i>🖥️</i><h3>مواقع للمحلات</h3><p>موقع يعرض منتجاتك ويجيبلك زباين.</p></div>
+    <div class="svc reveal"><i>📱</i><h3>تصميم متجاوب</h3><p>الموقع شكله مظبوط على الموبايل والكمبيوتر.</p></div>
+    <div class="svc reveal"><i>⚡</i><h3>مواقع تفاعلية</h3><p>أنيميشن وحركة تخلّي الزائر يكمّل للآخر.</p></div>
+    <div class="svc reveal"><i>🎨</i><h3>تحويل التصميم لكود</h3><p>تبعتلي التصميم وأنا أحوّله لموقع شغّال بنفس التفاصيل.</p></div>
+    <div class="svc reveal"><i>🚀</i><h3>سرعة وأداء</h3><p>كود نضيف وخفيف عشان الموقع يفتح بسرعة.</p></div>
+    <div class="svc reveal"><i>🛠️</i><h3>تعديل وتطوير</h3><p>أحسّن موقعك الحالي وأخليه أسرع وأحلى.</p></div>
+  </div>
+</section>
+
+<section id="projects" data-glow="193,18,31" data-bg="12,0,3">
+  <h2 class="reveal">المشاريع</h2>
+  <p class="lead reveal">عملت 27 مشروع لحد دلوقتي، ودي 3 منهم.</p>
+  <div class="filters reveal"><button class="on" data-f="all">الكل</button><button data-f="food">مطاعم</button><button data-f="shop">متاجر</button></div>
+  <div class="grid">
+    <article class="proj reveal" data-cat="food"><div class="thumb t1"><svg viewBox="0 0 300 170" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><circle cx="150" cy="95" r="62" fill="#1a0003" stroke="#d4af37" stroke-width="4"/><circle cx="150" cy="95" r="46" fill="#2a0508"/>
+<path d="M112 92 q38-42 76 0z" fill="#e8a83e"/><rect x="110" y="92" width="80" height="8" rx="4" fill="#4caf50"/><rect x="108" y="100" width="84" height="12" rx="5" fill="#6b2b12"/><path d="M110 112 h80 q-4 14-40 14 t-40-14z" fill="#e8a83e"/>
+<circle cx="130" cy="80" r="2" fill="#fff8"/><circle cx="150" cy="74" r="2" fill="#fff8"/><circle cx="168" cy="82" r="2" fill="#fff8"/>
+<path d="M60 40 v70 M52 40 v22 q8 8 16 0 v-22" stroke="#d4af37" stroke-width="4" fill="none"/><path d="M240 40 q14 20 0 40 v30" stroke="#d4af37" stroke-width="4" fill="none"/></svg></div><div class="body"><h3>موقع مطعم</h3><p>موقع لمطعم بيعرض الأكل بشكل يفتح النفس، والزبون يقدر يوصل للي عايزه في ثواني.</p><ul class="feat"><li>منيو مقسّم بالأقسام والأسعار</li><li>صفحة حجز وتواصل مباشر</li><li>صور وأنيميشن للأطباق</li><li>تصميم مظبوط على الموبايل</li></ul><div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div></div></article>
+    <article class="proj reveal" data-cat="shop"><div class="thumb t2"><svg viewBox="0 0 300 170" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect x="40" y="110" width="40" height="40" fill="#c1121f" stroke="#000" stroke-width="3"/><rect x="80" y="110" width="40" height="40" fill="#d4af37" stroke="#000" stroke-width="3"/><rect x="60" y="70" width="40" height="40" fill="#e63946" stroke="#000" stroke-width="3"/>
+<text x="52" y="140" font-size="22" font-weight="900" fill="#000">A</text><text x="93" y="140" font-size="22" font-weight="900" fill="#000">B</text>
+<circle cx="200" cy="105" r="38" fill="#8a5a32"/><circle cx="200" cy="58" r="28" fill="#8a5a32"/><circle cx="178" cy="36" r="11" fill="#8a5a32"/><circle cx="222" cy="36" r="11" fill="#8a5a32"/>
+<circle cx="200" cy="105" r="22" fill="#c08a5a"/><circle cx="191" cy="54" r="3" fill="#000"/><circle cx="209" cy="54" r="3" fill="#000"/><circle cx="200" cy="64" r="4" fill="#000"/><path d="M186 80 l14 8 14-8 -14-8z" fill="#c1121f"/>
+<circle cx="265" cy="140" r="16" fill="#d4af37" stroke="#000" stroke-width="3"/></svg></div><div class="body"><h3>محل ألعاب</h3><p>متجر ألوانه مبهجة يناسب الأطفال والأهالي، وبيسهّل اختيار اللعبة المناسبة.</p><ul class="feat"><li>عرض الألعاب حسب السن والنوع</li><li>فلترة وبحث سريع</li><li>سلة مشتريات بالجافاسكريبت</li><li>صفحة لكل لعبة بتفاصيلها</li></ul><div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div></div></article>
+    <article class="proj reveal" data-cat="shop"><div class="thumb t3"><svg viewBox="0 0 300 170" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><path d="M150 18 q0-10 10-10 t8 12 l-18 14" stroke="#d4af37" stroke-width="4" fill="none"/><path d="M150 34 l-70 30 h140z" stroke="#d4af37" stroke-width="4" fill="none"/>
+<path d="M105 62 l-35 20 12 26 18-8 v62 h100 v-62 l18 8 12-26 -35-20 q-25 22-45 0z" fill="#c1121f" stroke="#000" stroke-width="3"/>
+<path d="M135 62 q15 18 30 0" fill="none" stroke="#d4af37" stroke-width="3"/><circle cx="150" cy="110" r="14" fill="none" stroke="#d4af37" stroke-width="3"/>
+<rect x="30" y="120" width="34" height="44" rx="3" fill="#d4af37"/><path d="M38 120 q9-16 18 0" stroke="#d4af37" stroke-width="3" fill="none"/><rect x="236" y="126" width="34" height="38" rx="3" fill="#e63946"/><path d="M244 126 q9-16 18 0" stroke="#e63946" stroke-width="3" fill="none"/></svg></div><div class="body"><h3>متجر ملابس</h3><p>متجر ملابس بستايل عصري بيركّز على الصور والتفاصيل عشان الزبون يشتري وهو مطمّن.</p><ul class="feat"><li>اختيار المقاس واللون</li><li>معرض صور لكل قطعة</li><li>أقسام رجالي وحريمي وأطفال</li><li>تجربة شراء بسيطة وسريعة</li></ul><div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div></div></article>
+  </div>
+</section>
+
+<section id="why" data-glow="212,175,55" data-bg="12,8,0">
+  <h2 class="reveal">ليه تشتغل معايا؟</h2>
+  <div class="why">
+    <div class="reveal"><b>⚡ التزام بالمواعيد</b><p>بقولّك هخلص إمتى وبسلّم في الميعاد.</p></div>
+    <div class="reveal"><b>💬 تواصل سهل</b><p>بتابع معاك خطوة بخطوة وبرد بسرعة على واتساب.</p></div>
+    <div class="reveal"><b>🎯 اهتمام بالتفاصيل</b><p>كل زرار وكل حركة بتتعمل بحساب.</p></div>
+    <div class="reveal"><b>🔁 تعديلات بعد التسليم</b><p>لو عايز تغيّر حاجة، أنا معاك.</p></div>
+  </div>
+  <blockquote class="reveal">«كل موقع بعمله لازم يكون أحسن من اللي قبله.»</blockquote>
+</section>
+
+<section id="process" data-glow="230,57,70" data-bg="9,0,2">
+  <h2 class="reveal">طريقة شغلي</h2>
+  <div class="steps">
+    <div class="step reveal"><h3>نتكلم</h3><p>تقولّي فكرتك وعايز الموقع يعمل إيه.</p></div>
+    <div class="step reveal"><h3>التصميم</h3><p>أعملك شكل مبدئي وتوافق عليه.</p></div>
+    <div class="step reveal"><h3>البرمجة</h3><p>أبني الموقع وأظبطه على كل الشاشات.</p></div>
+    <div class="step reveal"><h3>التسليم</h3><p>أسلّمك الموقع شغّال وأعدّل اللي تحتاجه.</p></div>
+  </div>
+</section>
+
+<section id="faq" class="faq" data-glow="255,200,80" data-bg="11,7,0">
+  <h2 class="reveal">أسئلة بتتسأل كتير</h2>
+  <details class="reveal"><summary>الموقع بياخد وقت قد إيه؟</summary><p>على حسب حجمه، والموقع البسيط بيخلص في أيام قليلة.</p></details>
+  <details class="reveal"><summary>الموقع هيشتغل على الموبايل؟</summary><p>أكيد، كل المواقع بتتعمل متجاوبة مع الموبايل والتابلت والكمبيوتر.</p></details>
+  <details class="reveal"><summary>ينفع أعدّل حاجة بعد التسليم؟</summary><p>أيوه، ابعتلي التعديل وأنا أظبطه.</p></details>
+  <details class="reveal"><summary>بتشتغل بإيه؟</summary><p>HTML و CSS و JavaScript، ودي أساس أي موقع على الإنترنت، وبتخلّي الموقع خفيف وسريع.</p></details>
+  <details class="reveal"><summary>محتاج أجهّز إيه قبل ما نبدأ؟</summary><p>فكرة عن مشروعك، والصور واللوجو لو موجودين، وأمثلة لمواقع عاجباك لو حابب.</p></details>
+  <details class="reveal"><summary>أتواصل معاك إزاي؟</summary><p>ابعتلي على الواتساب أو الإيميل من قسم التواصل تحت.</p></details>
+</section>
+
+<section id="contact" data-glow="212,175,55" data-bg="14,8,0">
+  <h2 class="reveal">يلا نشتغل سوا</h2>
+  <div class="contact-grid">
+    <div class="cards reveal">
+      <a href="mailto:sfwt7094@gmail.com"><i>📧</i>sfwt7094@gmail.com</a>
+      <a href="tel:+201093400570"><i>📞</i><span dir="ltr">01093400570</span></a>
+      <a href="https://wa.me/201093400570" target="_blank" rel="noopener"><i>💬</i>كلّمني واتساب</a>
+    </div>
+    <form id="form" class="reveal">
+      <input id="fn" placeholder="اسمك" required>
+      <textarea id="fm" rows="5" placeholder="عايز تعمل موقع لإيه؟" required></textarea>
+      <button class="btn gold">ابعت على واتساب</button>
+    </form>
+  </div>
+</section>
+</main>
+<button id="toTop" aria-label="للأعلى">↑</button>
+<footer>© <span id="year"></span> أحمد محمد صفوت. كل الحقوق محفوظة.</footer>
+
+<script>
+(()=>{
+const root=document.documentElement,$=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+addEventListener('load',()=>setTimeout(()=>$('#loader').classList.add('done'),1500));
+// glow + cursor
+const cur=$('#cursor');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;root.style.setProperty('--x',mx+'px');root.style.setProperty('--y',my+'px')});
+(function follow(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(follow)})();
+$$('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('big'));el.addEventListener('mouseleave',()=>cur.classList.remove('big'))});
+// embers
+const cv=$('#embers'),ctx=cv.getContext('2d');let P=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+const small=innerWidth<820;for(let i=0;i<(small?25:70);i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.5,s:Math.random()*.6+.2,g:Math.random()<.5});
+(function draw(){ctx.clearRect(0,0,cv.width,cv.height);
+ P.forEach(p=>{p.y-=p.s;p.x+=Math.sin(p.y/40)*.3;
+  const d=Math.hypot(p.x-mx,p.y-my);if(d<120){p.x+=(p.x-mx)/d*2;p.y+=(p.y-my)/d*2}
+  if(p.y<-5){p.y=cv.height+5;p.x=Math.random()*cv.width}
+  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle=p.g?'rgba(245,215,122,.8)':'rgba(230,57,70,.8)';ctx.shadowBlur=small?0:10;ctx.shadowColor=ctx.fillStyle;ctx.fill()});
+ requestAnimationFrame(draw)})();
+// card glow + tilt
+$$('.proj').forEach(c=>{c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ c.style.setProperty('--px',x+'px');c.style.setProperty('--py',y+'px');
+ c.style.transform=`perspective(700px) rotateY(${(x/r.width-.5)*10}deg) rotateX(${(.5-y/r.height)*10}deg)`});
+ c.addEventListener('pointerleave',()=>c.style.transform='')});
+// reveal
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.15});
+$$('.reveal').forEach(el=>rv.observe(el));
+// section colors
+const links=$$('nav a');
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const s=e.target;
+ root.style.setProperty('--glow',s.dataset.glow);root.style.setProperty('--bg',s.dataset.bg);
+ links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+s.id));
+ if(s.id==='skills'){s.classList.add('on');s.querySelectorAll('.ring').forEach(r=>r.querySelector('.fg').style.strokeDashoffset=327-327*r.dataset.v/100)}
+ if(s.id==='about')s.querySelectorAll('[data-count]').forEach(count)}),{rootMargin:'-45% 0px -45% 0px',threshold:0});
+$$('section').forEach(s=>so.observe(s));
+function count(el){if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count,t0=performance.now();
+ (function t(n){const p=Math.min(1,(n-t0)/1300);el.textContent=Math.round(end*p);if(p<1)requestAnimationFrame(t)})(t0)}
+// filters
+$$('.filters button').forEach(b=>b.onclick=()=>{$$('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ $$('.proj').forEach(p=>p.classList.toggle('hide',b.dataset.f!=='all'&&p.dataset.cat!==b.dataset.f))});
+// typing
+const words=['مطوّر ويب','Front-End Developer','بحوّل أفكارك لمواقع'],ty=$('#typed');let w=0,i=0,del=false;
+(function type(){const wd=words[w];ty.textContent=wd.slice(0,i);
+ if(!del&&i<wd.length)i++;else if(del&&i>0)i--;else if(!del){del=true;return setTimeout(type,1500)}else{del=false;w=(w+1)%words.length}
+ setTimeout(type,del?40:90)})();
+// progress + to top
+const bar=$('#progress'),upBtn=$('#toTop');
+addEventListener('scroll',()=>{bar.style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%';upBtn.classList.toggle('show',scrollY>600)},{passive:true});
+upBtn.onclick=()=>scrollTo({top:0});
+// menu
+$('#menu').onclick=()=>$('#nav').classList.toggle('open');links.forEach(a=>a.onclick=()=>$('#nav').classList.remove('open'));
+// form -> whatsapp
+$('#form').onsubmit=e=>{e.preventDefault();const msg=`أهلاً أحمد، أنا ${$('#fn').value}\n${$('#fm').value}`;
+ open('https://wa.me/201093400570?text='+encodeURIComponent(msg),'_blank')};
+// side path that draws as you scroll
+const secs=[...$$('section')],fg=$('#railFg'),bgp=$('#railBg'),spark=$('#spark'),dots=$('#dots'),rail=$('#rail');
+const L=fg.getTotalLength();fg.style.strokeDasharray=L;fg.style.strokeDashoffset=L;
+const names={home:'البداية',about:'عنّي',skills:'المهارات',services:'الخدمات',projects:'المشاريع',why:'ليه أنا',process:'طريقة الشغل',faq:'أسئلة',contact:'تواصل'};
+secs.forEach((s,i)=>{const li=document.createElement('li');li.style.top=(i/(secs.length-1)*100)+'%';li.innerHTML=`<a href="#${s.id}" aria-label="${names[s.id]||s.id}"></a><span>${names[s.id]||s.id}</span>`;dots.appendChild(li)});
+function railUpdate(){const p=Math.min(1,Math.max(0,scrollY/(document.body.scrollHeight-innerHeight)));
+ fg.style.strokeDashoffset=L*(1-p);
+ const pt=bgp.getPointAtLength(L*p),H=rail.clientHeight,W=rail.clientWidth;
+ spark.style.top=pt.y/1000*H+'px';spark.style.left=pt.x/40*W+'px';
+ let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)cur=i});
+ dots.querySelectorAll('li').forEach((li,i)=>li.classList.toggle('on',i===cur))}
+addEventListener('scroll',railUpdate,{passive:true});addEventListener('resize',railUpdate);railUpdate();
+$('#year').textContent=new Date().getFullYear();
+})();
+
+</script>
+</body>
+</html>
